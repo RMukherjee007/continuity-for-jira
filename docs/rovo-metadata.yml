@@ -1,0 +1,8 @@
+# Draft metadata only. Rovo modules are not enabled; the user has not authorized Rovo/LLM credit usage.
+  rovo:
+    tag: cont
+    description: Check Jira work that supports engineering decisions.
+    keywords:
+      - decisions
+      - evidence
+      - blockers

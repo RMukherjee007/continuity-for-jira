@@ -1,0 +1,33 @@
+app:
+  id: ari:cloud:ecosystem::app/9b5bb4fe-21ed-4585-858d-c06c2bee60db
+  runtime:
+    name: nodejs24.x
+  storage:
+    entities:
+      - name: continuity_workspace
+        attributes:
+          siteId:
+            type: string
+          version:
+            type: integer
+          records:
+            type: any
+modules:
+  jira:globalPage:
+    - key: continuity-home
+      title: Continuity · Decision history
+      resource: ui
+      resolver:
+        function: resolver
+      layout: blank
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: ui
+    path: static/app/dist
+permissions:
+  scopes:
+    - read:jira-work
+    - read:graph:issue:jira
+    - storage:app

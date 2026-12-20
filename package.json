@@ -1,0 +1,48 @@
+{
+  "name": "continuity",
+  "version": "0.1.0",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --import tsx --test tests/*.test.ts",
+    "forge": "node scripts/project-guard.cjs cli",
+    "build": "tsc --noEmit && vite build static/app --base=./",
+    "build:forge": "node scripts/project-guard.cjs && tsc --noEmit && vite build static/app --base=./ --mode forge",
+    "dev": "vite static/app --host 127.0.0.1",
+    "pretest": "node scripts/project-guard.cjs && npm run build:forge",
+    "prebuild": "node scripts/project-guard.cjs",
+    "predev": "node scripts/project-guard.cjs",
+    "project:check": "node scripts/project-guard.cjs inspect",
+    "project:watch": "node scripts/project-guard.cjs watch",
+    "verify:local": "npm test && npm run build && node scripts/offline.cjs && node --import tsx scripts/replay.tsx && npm run project:check",
+    "package:local": "npm run verify:local && node scripts/package-local.cjs",
+    "preview:local": "node scripts/preview.cjs"
+  },
+  "type": "commonjs",
+  "private": true,
+  "devDependencies": {
+    "@forge/cli": "^16.2.0",
+    "@forge/manifest": "^13.11.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "node": "^24.24.0",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/resolver": "^2.0.2",
+    "lucide-react": "^1.93.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "overrides": {
+    "prosemirror-view": "1.42.3"
+  }
+}

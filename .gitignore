@@ -1,0 +1,11 @@
+node_modules/
+release/
+*.pem
+*.key
+dist/
+.env
+.env.*
+.DS_Store
+*.log
+.forge/
+static/app/public/installation-check.json
